@@ -1,5 +1,7 @@
 # Mat Side
 
+[![CI](https://github.com/jnagel33/matside/actions/workflows/ci.yml/badge.svg)](https://github.com/jnagel33/matside/actions/workflows/ci.yml)
+
 A small sample app that shows a live wrestling event: a list of mats with live scores, and a bout screen with video and a scoreboard. The same app is implemented natively for iOS and Android.
 
 Everything runs offline. The "live" data comes from a fake server inside the app that replays a bundled script (`feed.json`) on a 60-second loop, and the video is a bundled test clip. All names and events are fictional.

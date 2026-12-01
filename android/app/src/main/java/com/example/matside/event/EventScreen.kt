@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,15 +34,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.matside.live.FakeLiveServer
 import com.example.matside.model.Bout
 import com.example.matside.model.BoutStatus
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,6 +74,18 @@ fun EventScreen(
                     }
                 },
             )
+        },
+        bottomBar = {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .navigationBarsPadding()
+                    .padding(vertical = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                FeedClock()
+            }
         },
     ) { padding ->
         if (state.isLoading) {
@@ -123,6 +142,29 @@ private fun BoutRow(bout: Bout, onClick: () -> Unit) {
             )
         }
     }
+}
+
+@Composable
+private fun FeedClock() {
+    val server = FakeLiveServer.get(LocalContext.current)
+    var positionMillis by remember { mutableLongStateOf(server.feedPositionMillis()) }
+    LaunchedEffect(server) {
+        while (true) {
+            positionMillis = server.feedPositionMillis()
+            delay(500)
+        }
+    }
+    val loopMillis = (server.script.loopSeconds * 1000).toLong()
+    Text(
+        "Feed ${formatClock(positionMillis)} / ${formatClock(loopMillis)}",
+        style = MaterialTheme.typography.labelMedium,
+        color = Color.Gray,
+    )
+}
+
+private fun formatClock(millis: Long): String {
+    val seconds = millis / 1000
+    return "%d:%02d".format(seconds / 60, seconds % 60)
 }
 
 @Composable

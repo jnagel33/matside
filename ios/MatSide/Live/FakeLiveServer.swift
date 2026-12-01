@@ -17,6 +17,11 @@ final class FakeLiveServer: @unchecked Sendable {
         self.script = script
     }
 
+    /// Seconds into the current loop; the answer key's timings use this clock.
+    var feedPosition: TimeInterval {
+        Date().timeIntervalSince(startDate).truncatingRemainder(dividingBy: script.loopSeconds)
+    }
+
     /// Opens a connection that yields raw JSON frames, like a WebSocket would.
     func connect() -> AsyncStream<String> {
         AsyncStream { continuation in

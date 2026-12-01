@@ -18,6 +18,12 @@ struct EventView: View {
             }
         }
         .navigationTitle(presenter.event?.name ?? "Live")
+        .safeAreaInset(edge: .bottom) {
+            FeedClock(server: .shared)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(.bar)
+        }
         .toolbar {
             Button("Restart", systemImage: "arrow.counterclockwise", action: onRestart)
         }
@@ -59,6 +65,24 @@ struct BoutRow: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+struct FeedClock: View {
+    let server: FakeLiveServer
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.5)) { _ in
+            Text("Feed \(Self.format(server.feedPosition)) / \(Self.format(server.script.loopSeconds))")
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityIdentifier("feedClock")
+    }
+
+    private static func format(_ seconds: TimeInterval) -> String {
+        let whole = Int(seconds)
+        return String(format: "%d:%02d", whole / 60, whole % 60)
     }
 }
 

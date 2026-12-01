@@ -45,6 +45,9 @@ class FakeLiveServer(val script: FeedScript) {
         }
     }
 
+    /** Milliseconds into the current loop; the answer key's timings use this clock. */
+    fun feedPositionMillis(): Long = now() % (script.loopSeconds * 1000).toLong()
+
     private fun now() = SystemClock.elapsedRealtime() - startMillis
 
     companion object {
