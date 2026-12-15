@@ -10,7 +10,7 @@ Everything runs offline. The "live" data comes from a fake server inside the app
 
 - The event has four mats. Scores come in live and only ever go up during the 1-minute loop.
 - A TV icon next to the mat number means the mat is streamed. Mats 1, 2 and 4 are streamed; Mat 3 isn't.
-- When a streamed mat's video is available, a **Watch** button appears. Tapping a mat opens its video and scoreboard.
+- Mats 1, 2 and 4 always show a **Watch** button; it should never disappear. Tapping a mat opens its video and scoreboard.
 - Live updates only include the fields that changed.
 - The feed replays the same minute on a loop. The clock at the bottom of the list shows where you are in it, and **Restart** (↺) takes it back to the start.
 
