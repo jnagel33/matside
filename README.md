@@ -6,6 +6,14 @@ A small sample app that shows a live wrestling event: a list of mats with live s
 
 Everything runs offline. The "live" data comes from a fake server inside the app that replays a bundled script (`feed.json`) on a 60-second loop, and the video is a bundled test clip. All names and events are fictional.
 
+## Expected behavior
+
+- The event has four mats. Scores come in live and only ever go up during the 1-minute loop.
+- A TV icon next to the mat number means the mat is streamed. Mats 1, 2 and 4 are streamed; Mat 3 isn't.
+- When a streamed mat's video is available, a **Watch** button appears. Tapping a mat opens its video and scoreboard.
+- Live updates only include the fields that changed.
+- The feed replays the same minute on a loop. The clock at the bottom of the list shows where you are in it, and **Restart** (↺) takes it back to the start.
+
 ## Running it
 
 ### iOS
